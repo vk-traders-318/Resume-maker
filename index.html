@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Form</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+padding:15px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+background:#fff;
+padding:20px;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+color:#2563eb;
+}
+
+.section{
+margin-bottom:20px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+.section h3{
+margin-bottom:12px;
+color:#333;
+}
+
+input,
+textarea{
+width:100%;
+padding:12px;
+margin-bottom:10px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:14px;
+}
+
+textarea{
+min-height:80px;
+resize:vertical;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+#msg{
+margin-top:10px;
+text-align:center;
+font-weight:bold;
+}
+
+label{
+display:block;
+margin-bottom:5px;
+font-weight:bold;
+color:#333;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Resume Details Form</h2>
+
+<div class="section">
+<h3>Personal Details</h3>
+
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="tel" id="mobile" placeholder="Mobile Number" required>
+<input type="email" id="email" placeholder="Email ID">
+<textarea id="address" placeholder="Full Address"></textarea>
+
+<label for="dob"><b>Date of Birth</b></label>
+<input type="date" id="dob">
+<input type="text" id="father" placeholder="Father Name">
+<input type="text" id="gender" placeholder="Gender">
+<input type="text" id="marital" placeholder="Marital Status">
+</div>
+
+<div class="section">
+<h3>10th Details</h3>
+
+<input type="text" id="school10" placeholder="10th School Name">
+<input type="text" id="year10" placeholder="10th Passing Year">
+<input type="text" id="percent10" placeholder="10th Percentage">
+</div>
+
+<div class="section">
+<h3>12th Details</h3>
+
+<input type="text" id="school12" placeholder="12th School Name">
+<input type="text" id="year12" placeholder="12th Passing Year">
+<input type="text" id="percent12" placeholder="12th Percentage">
+</div>
+
+<div class="section">
+<h3>Graduation / Diploma / ITI</h3>
+
+<input type="text" id="graduation" placeholder="Course Name">
+<input type="text" id="college" placeholder="College / Institute Name">
+<input type="text" id="gradYear" placeholder="Passing Year">
+<input type="text" id="gradPercent" placeholder="Percentage / CGPA">
+</div>
+
+<div class="section">
+<h3>Work Experience</h3>
+
+<input type="text" id="company" placeholder="Company Name">
+<input type="text" id="designation" placeholder="Designation">
+<input type="text" id="duration" placeholder="Duration">
+<textarea id="experience" placeholder="Work Description"></textarea>
+</div>
+
+<div class="section">
+<h3>Skills</h3>
+
+<input type="text" id="computer" placeholder="Computer Knowledge">
+<input type="text" id="excel" placeholder="MS Excel Knowledge">
+<input type="text" id="stock" placeholder="Stock Management Experience">
+<input type="text" id="billing" placeholder="Billing Experience">
+<input type="text" id="dataentry" placeholder="Data Entry Experience">
+
+<textarea id="skills" placeholder="Other Skills"></textarea>
+</div>
+
+<div class="section">
+<h3>Languages</h3>
+
+<input type="text" id="languages" placeholder="Hindi, English etc">
+</div>
+
+<div class="section">
+<h3>Certificates</h3>
+
+<textarea id="certificate" placeholder="Certificates / Courses"></textarea>
+</div>
+
+<div class="section">
+<h3>Achievements</h3>
+
+<textarea id="achievement" placeholder="Achievements"></textarea>
+</div>
+
+<div class="section">
+<h3>Career Objective</h3>
+
+<textarea id="objective" placeholder="Career Objective"></textarea>
+</div>
+
+<button onclick="submitForm()">
+Submit Resume Details
+</button>
+
+<div id="msg"></div>
+
+</div>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDtMDQO7biYOSkgm_dkdpwsLea2HGNnTRg",
+  authDomain: "private-chat-app-ebc27.firebaseapp.com",
+  databaseURL: "https://private-chat-app-ebc27-default-rtdb.firebaseio.com",
+  projectId: "private-chat-app-ebc27",
+  storageBucket: "private-chat-app-ebc27.firebasestorage.app",
+  messagingSenderId: "574641324024",
+  appId: "1:574641324024:web:ce337beb259f220fe0600d"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+
+function submitForm(){
+
+const data = {
+
+name: document.getElementById("name").value,
+mobile: document.getElementById("mobile").value,
+email: document.getElementById("email").value,
+address: document.getElementById("address").value,
+
+dob: document.getElementById("dob").value,
+father: document.getElementById("father").value,
+gender: document.getElementById("gender").value,
+marital: document.getElementById("marital").value,
+
+school10: document.getElementById("school10").value,
+year10: document.getElementById("year10").value,
+percent10: document.getElementById("percent10").value,
+
+school12: document.getElementById("school12").value,
+year12: document.getElementById("year12").value,
+percent12: document.getElementById("percent12").value,
+
+graduation: document.getElementById("graduation").value,
+college: document.getElementById("college").value,
+gradYear: document.getElementById("gradYear").value,
+gradPercent: document.getElementById("gradPercent").value,
+
+company: document.getElementById("company").value,
+designation: document.getElementById("designation").value,
+duration: document.getElementById("duration").value,
+experience: document.getElementById("experience").value,
+
+computer: document.getElementById("computer").value,
+excel: document.getElementById("excel").value,
+stock: document.getElementById("stock").value,
+billing: document.getElementById("billing").value,
+dataentry: document.getElementById("dataentry").value,
+
+skills: document.getElementById("skills").value,
+
+languages: document.getElementById("languages").value,
+
+certificate: document.getElementById("certificate").value,
+
+achievement: document.getElementById("achievement").value,
+
+objective: document.getElementById("objective").value,
+
+createdAt: new Date().toISOString()
+
+};
+
+db.ref("resumes").push(data)
+.then(() => {
+
+document.getElementById("msg").innerHTML =
+"✅ Details Submitted Successfully";
+
+document.querySelectorAll("input, textarea").forEach(el => {
+el.value = "";
+});
+
+})
+.catch(() => {
+
+document.getElementById("msg").innerHTML =
+"❌ Submission Failed";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
